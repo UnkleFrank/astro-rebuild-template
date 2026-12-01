@@ -1,0 +1,9 @@
+# Old WordPress URL          New URL                 Status
+# Every URL from the old site's sitemap must either exist in the new build
+# or have a line here. `npm run check:redirects` verifies this.
+#
+# Common WordPress leftovers:
+/wp-admin/*                   /                       301
+/wp-login.php                 /                       301
+/feed/*                       /                       301
+/category/uncategorized/*     /                       301

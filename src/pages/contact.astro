@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, phone } from '../data/site.js';
+const a = site.address;
+---
+<Base
+  title={`Contact | ${site.name}`}
+  description={`Contact ${site.name}${phone ? `. Call ${phone.display}` : ''} or send a message.`}
+>
+  <section class="wrap row" style="--gap:56px;align-items:flex-start;padding-block:72px 88px">
+    <div class="stack" style="--gap:24px;flex:1 1 360px;min-width:0">
+      <div class="stack" style="--gap:14px">
+        <p class="eyebrow">Contact</p>
+        <h1 class="h1" style="font-size:clamp(36px,5vw,50px)">Get in touch</h1>
+        <p class="lead">Send a message and we'll get back to you.</p>
+      </div>
+      <div class="card stack" style="--gap:16px">
+        {phone && <div class="stack" style="--gap:2px"><span class="muted" style="font-weight:600">Phone</span><a href={phone.href} style="font:600 22px var(--display);color:var(--ink);text-decoration:none">{phone.display}</a></div>}
+        {site.email && <div class="stack" style="--gap:2px"><span class="muted" style="font-weight:600">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>}
+        {a.city && <div class="stack" style="--gap:2px"><span class="muted" style="font-weight:600">{site.showAddress ? 'Address' : 'Serving'}</span><span>{site.showAddress && a.street ? `${a.street}, ` : ''}{a.city}{a.state && `, ${a.state}`}{site.showAddress && a.postal ? ` ${a.postal}` : ''}</span></div>}
+      </div>
+    </div>
+
+    <form class="card stack" style="--gap:18px;flex:1 1 520px;min-width:0;padding:32px" name="contact" method="POST" action="/thanks/contact/" data-netlify="true" netlify-honeypot="company_url">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
+      <h2 style="font-size:24px">Send a message</h2>
+      <div class="grid" style="--min:220px;--gap:16px">
+        <div class="field"><label for="cn">Name</label><input class="input" id="cn" name="name" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="ce">Email</label><input class="input" id="ce" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="cp">Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input class="input" id="cp" name="phone" type="tel" autocomplete="tel"></div>
+      </div>
+      {site.formNeeds.length > 0 && (
+        <fieldset style="margin:0;padding:0;border:0">
+          <legend class="legend" style="margin-bottom:10px">How can we help?</legend>
+          <div class="row" style="--gap:10px">
+            {site.formNeeds.map((n) => <label class="chip"><input type="checkbox" name="needs[]" value={n}>{n}</label>)}
+          </div>
+        </fieldset>
+      )}
+      <div class="field"><label for="cm">Message</label><textarea class="input" id="cm" name="message" rows="5"></textarea></div>
+      <div><button class="btn btn--primary" type="submit">Send message</button></div>
+    </form>
+  </section>
+</Base>

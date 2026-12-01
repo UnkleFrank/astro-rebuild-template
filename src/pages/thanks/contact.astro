@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, phone } from '../../data/site.js';
+---
+<Base title={`Message sent | ${site.name}`} description="Thanks for getting in touch." noindex>
+  <section class="wrap section stack" style="--gap:20px;max-width:760px">
+    <p class="eyebrow">Message sent</p>
+    <h1 class="h1" style="font-size:clamp(34px,5vw,50px)">Thanks, we'll be in touch soon.</h1>
+    {phone && <p class="lead">Need us sooner? Call <a href={phone.href}>{phone.display}</a>.</p>}
+    <div><a class="btn btn--ghost" href="/">Back to home</a></div>
+  </section>
+</Base>

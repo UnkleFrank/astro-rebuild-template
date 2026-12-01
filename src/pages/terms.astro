@@ -1,0 +1,40 @@
+---
+// DRAFT website terms of use — the client must review this before launch. Not legal advice.
+// If the old site had its own terms, migrate that text instead.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const updated = 'TODO Month Year';
+const state = site.address.state ?? 'TODO state';
+---
+<Base title={`Terms of Use | ${site.name}`} description={`Website terms of use for ${site.name}.`}>
+  <section class="wrap section">
+    <div class="prose">
+      <h1>Terms of Use</h1>
+      <p>Last updated: {updated}</p>
+
+      <h2>Using this website</h2>
+      <p>By using this website, operated by {site.legalName}, you agree to these terms. If you do not agree, please do not use the site.</p>
+
+      <h2>Information on this site</h2>
+      <p>We work to keep the information here accurate, but it is provided for general information only. Prices, availability, and service details can change; please contact us to confirm before relying on them.</p>
+
+      <h2>Content ownership</h2>
+      <p>The text, images, logos, and design of this website belong to {site.legalName} or are used with permission. Please do not copy or reuse them without our written permission.</p>
+
+      <h2>Links to other sites</h2>
+      <p>This site may link to websites we do not control. We are not responsible for their content or practices.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the extent allowed by law, {site.legalName} is not liable for any loss arising from your use of this website or reliance on its content.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of {state}.</p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms from time to time. The date at the top shows the latest version.</p>
+
+      <h2>Contact</h2>
+      <p>Questions: {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'TODO contact email'}.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+{
+  "name": "astro-rebuild-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "gate": "node scripts/quality-gate.mjs",
+    "check:redirects": "node scripts/check-redirects.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.5",
+    "astro": "^7.4.12"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.2.0",
+    "lighthouse": "^12.0.0"
+  }
+}

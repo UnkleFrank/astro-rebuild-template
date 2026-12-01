@@ -1,0 +1,27 @@
+---
+import { site, nav, phone } from '../data/site.js';
+const a = site.address;
+const place = [site.showAddress && a.street, a.city && `${a.city}${a.state ? `, ${a.state}` : ''}`, site.showAddress && a.postal]
+  .filter(Boolean).join(' ');
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="stack" style="--gap:6px">
+      <strong style="color:var(--ink);font:600 16px var(--display)">{site.name}</strong>
+      {place && <span>{place}</span>}
+      {(phone || site.email) && (
+        <span>
+          {phone && <a href={phone.href}>{phone.display}</a>}
+          {phone && site.email && ' · '}
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        </span>
+      )}
+    </div>
+    <nav aria-label="Footer">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+    <span style="width:100%">© {new Date().getFullYear()} {site.legalName}</span>
+  </div>
+</footer>
