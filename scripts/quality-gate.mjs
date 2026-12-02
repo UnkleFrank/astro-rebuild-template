@@ -8,14 +8,15 @@
 //
 // Writes reports/quality-gate.json and one HTML report per failing page.
 
-import { spawn, execSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { preview } from 'astro';
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 
 const MIN = Number(process.env.GATE_MIN || 98);
 const PORT = Number(process.env.GATE_PORT || 4329);
-const ORIGIN = `http://localhost:${PORT}`;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
 const OUT = '.gate-dist';
 const CATS = ['performance', 'accessibility', 'best-practices', 'seo'];
 
@@ -31,46 +32,52 @@ if (!paths.length) {
 }
 if (!paths.length) { console.error('No pages found in the sitemap.'); process.exit(1); }
 
-const server = spawn('npx', ['astro', 'preview', '--outDir', OUT, '--port', String(PORT), '--host', '127.0.0.1'], { stdio: 'ignore' });
-const stop = () => { try { server.kill(); } catch {} };
-process.on('exit', stop);
-
-for (let i = 0; i < 60; i++) {
-  try { if ((await fetch(ORIGIN + '/')).ok) break; } catch {}
-  await new Promise((r) => setTimeout(r, 500));
-}
-
-const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'] });
-mkdirSync('reports', { recursive: true });
+// Astro's programmatic preview server: it stops with the script. (The CLI's `astro preview`
+// detaches into a background process that outlives the gate.)
+const server = await preview({ root: process.cwd(), outDir: `./${OUT}`, server: { port: PORT, host: '127.0.0.1' }, logLevel: 'error' });
+let chrome;
 const results = [];
 
-for (const path of paths) {
-  // Two runs, keep the best performance score: one cold run is noisy.
-  let best;
-  for (let run = 0; run < 2; run++) {
-    const r = await lighthouse(ORIGIN + path, { port: chrome.port, output: 'html', onlyCategories: CATS, logLevel: 'error' });
-    if (!best || r.lhr.categories.performance.score > best.lhr.categories.performance.score) best = r;
-  }
-  const scores = Object.fromEntries(CATS.map((c) => [c, Math.round(best.lhr.categories[c].score * 100)]));
-  const failed = CATS.filter((c) => scores[c] < MIN);
-  const failingAudits = failed.length
-    ? Object.values(best.lhr.audits).filter((a) => a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative' && a.scoreDisplayMode !== 'notApplicable').map((a) => a.title)
-    : [];
-  if (failed.length) writeFileSync(`reports/gate${path.replace(/\/$/, '').replace(/\//g, '_') || '_home'}.html`, best.report);
-  results.push({ path, scores, failed, failingAudits });
-  console.log(`${failed.length ? '✗' : '✓'} ${path.padEnd(40)} ${CATS.map((c) => `${c.slice(0, 4)} ${scores[c]}`).join('  ')}`);
-}
+try {
+  chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'] });
+  mkdirSync('reports', { recursive: true });
 
-await chrome.kill();
-stop();
-rmSync(OUT, { recursive: true, force: true });
+  for (const path of paths) {
+    // Two runs, keep the best performance score: one cold run is noisy.
+    let best;
+    for (let run = 0; run < 2; run++) {
+      const r = await lighthouse(ORIGIN + path, { port: chrome.port, output: 'html', onlyCategories: CATS, logLevel: 'error' });
+      if (!best || r.lhr.categories.performance.score > best.lhr.categories.performance.score) best = r;
+    }
+    const { lhr } = best;
+    const scores = Object.fromEntries(CATS.map((c) => [c, Math.round(lhr.categories[c].score * 100)]));
+    const failed = CATS.filter((c) => scores[c] < MIN);
+    // For each failing category, the audits in that category that lost points.
+    const failingAudits = Object.fromEntries(failed.map((c) => [c, lhr.categories[c].auditRefs
+      .filter((ref) => ref.weight > 0)
+      .map((ref) => lhr.audits[ref.id])
+      .filter((a) => a.score !== null && a.score < 1)
+      .map((a) => a.title)]));
+    if (failed.length) writeFileSync(`reports/gate${path.replace(/\/$/, '').replace(/\//g, '_') || '_home'}.html`, best.report);
+    results.push({ path, scores, failed, failingAudits });
+    console.log(`${failed.length ? '✗' : '✓'} ${path.padEnd(40)} ${CATS.map((c) => `${c.slice(0, 4)} ${scores[c]}`).join('  ')}`);
+  }
+} finally {
+  // Always clean up, even when Lighthouse throws, so no Chrome or server is left running.
+  try { await chrome?.kill(); } catch {}
+  try { await server.stop(); } catch {}
+  rmSync(OUT, { recursive: true, force: true });
+}
 
 const failures = results.filter((r) => r.failed.length);
 writeFileSync('reports/quality-gate.json', JSON.stringify({ min: MIN, checked: results.length, failed: failures.length, results }, null, 2));
 
 if (failures.length) {
   console.log(`\nGATE FAILED: ${failures.length} of ${results.length} pages under ${MIN}.`);
-  for (const f of failures) console.log(`  ${f.path}: ${f.failed.join(', ')}\n    ${f.failingAudits.slice(0, 6).join('\n    ')}`);
+  for (const f of failures) {
+    console.log(`  ${f.path}`);
+    for (const c of f.failed) console.log(`    ${c} ${f.scores[c]}: ${f.failingAudits[c].slice(0, 6).join('; ') || 'see the HTML report'}`);
+  }
   process.exit(1);
 }
 console.log(`\nGATE PASSED: all ${results.length} pages at ${MIN}+ in every category.`);

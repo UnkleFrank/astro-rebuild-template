@@ -60,7 +60,37 @@ textarea.input { padding: 12px 14px; resize: vertical; }
 .nav a { color: var(--ink); text-decoration: none; padding-block: 10px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
 .header-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.phone { color: var(--ink); text-decoration: none; font-weight: 600; }
+.phone { color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.phone-short { display: none; }
+
+/* Mobile menu (no JavaScript: a <details> element) */
+.site-header { position: relative; }
+.menu { display: none; }
+.menu summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: var(--radius); font-weight: 600; cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.menu[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; display: flex; flex-direction: column; gap: 4px; padding: 12px 24px 24px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgb(0 0 0 / 0.08); }
+.menu-panel a:not(.btn) { color: var(--ink); text-decoration: none; font-size: 17px; font-weight: 500; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.menu-panel a[aria-current="page"] { color: var(--accent); }
+.menu-panel .btn { margin-top: 12px; }
+@media (max-width: 860px) {
+  .nav, .header-cta .btn { display: none; }
+  .menu { display: block; }
+  .site-header .wrap { flex-wrap: nowrap; }
+  .header-cta { margin-left: auto; }
+  .brand { min-width: 0; }
+  .brand-mark { flex-shrink: 0; }
+}
+/* Phone width: the number becomes a compact Call button so the business name has room. */
+@media (max-width: 480px) {
+  .site-header .wrap { gap: 10px; }
+  .brand-name { font-size: 16px; line-height: 1.2; }
+  .phone { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: var(--radius); background: var(--accent); color: #fff; }
+  .phone:hover { color: #fff; background: var(--accent-hover); }
+  .phone-full { display: none; }
+  .phone-short { display: inline; }
+}
 
 /* Footer */
 .site-footer { background: var(--bg-2); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }

@@ -15,8 +15,18 @@ const path = Astro.url.pathname;
       ))}
     </nav>
     <div class="header-cta">
-      {phone && <a class="phone" href={phone.href}>{phone.display}</a>}
+      {phone && <a class="phone" href={phone.href} aria-label={`Call ${phone.display}`}><span class="phone-full">{phone.display}</span><span class="phone-short" aria-hidden="true">Call</span></a>}
       <a class="btn btn--primary" href={site.cta.href}>{site.cta.label}</a>
     </div>
+    {/* Mobile menu: <details> opens and closes without JavaScript. Shown under 860px instead of .nav. */}
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="menu-panel" aria-label="Main menu">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a class="btn btn--primary" href={site.cta.href}>{site.cta.label}</a>
+      </nav>
+    </details>
   </div>
 </header>
