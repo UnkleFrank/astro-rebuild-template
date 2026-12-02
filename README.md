@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Then fill in `src/data/site.js` and `src/styles/tokens.css`, and build the pages. See `CLAUDE.md` for the rules.
+Then fill in `src/content/settings/business.json`, `src/data/site.js` and `src/styles/tokens.css`, and build the pages. See `CLAUDE.md` for the rules.
 
 ## Commands
 
@@ -26,13 +26,23 @@ The gate needs Chrome installed. If it isn't found, set `CHROME_PATH`.
 
 ## What's included
 
-- `site.js` holds every business fact; layout, schema, footer, llms.txt and contact page all read from it
+- `business.json` (client-editable) and `site.js` hold every business fact; layout, schema, footer, llms.txt and contact page all read from it
 - `tokens.css` holds colors, fonts and shape for the design direction
 - LocalBusiness schema, canonical URLs, Open Graph, sitemap, robots.txt, llms.txt
 - Netlify Forms contact form with a honeypot and a thank-you page
 - Security and cache headers in `netlify.toml`, WordPress leftovers in `_redirects`
 - Draft privacy and terms pages (the client must review them)
 - 404 page
+
+## Client editing (Pages CMS)
+
+Clients edit text and photos in a browser with [Pages CMS](https://app.pagescms.org), free; no code or Git knowledge needed. Their changes are committed to the repo and Netlify rebuilds the site.
+
+1. Sign in at app.pagescms.org with GitHub and open the site's repo. It reads `.pages.yml`.
+2. Invite the client (or a designer) by email from the repo's settings in Pages CMS.
+3. They edit **Home page** and **Business info**; uploads go to `src/assets/uploads` and Astro optimizes them.
+
+To make another page editable: move its text and image paths into `src/content/pages/<page>.json`, import that in the page, and add a matching entry to `.pages.yml` (see `CLAUDE.md`).
 
 ## Deploy
 
