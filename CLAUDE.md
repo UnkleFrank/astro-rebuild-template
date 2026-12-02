@@ -27,9 +27,10 @@ The client edits text and images at app.pagescms.org; `.pages.yml` defines what 
 1. `npm run build` passes with no warnings you haven't explained.
 2. `npm run check:redirects` passes (needs `old-urls.txt` from the old sitemap).
 3. `npm run gate` passes: every page 98+ on Performance, Accessibility, Best Practices, SEO (mobile).
-4. Contrast: `--ink` on `--bg` and white on `--accent` pass WCAG AA.
-5. Images: use Astro `<Image>` from `astro:assets` with width/height; no image over 200 KB.
-6. No client JavaScript unless a feature truly needs it.
+4. `npm run check:launch` passes: `SITE_URL` set (no `example.com`), no `TODO` left in any page, no image over 200 KB, no `/design/` pages. Netlify runs it on every production deploy, so a miss blocks the deploy.
+5. Contrast: `--ink` on `--bg` and white on `--accent` pass WCAG AA.
+6. Images: use Astro `<Image>` from `astro:assets` with width/height; no image over 200 KB.
+7. No client JavaScript unless a feature truly needs it.
 
 ## Going live (Frank does the DNS step himself)
 Before any DNS change, record the current MX, SPF (TXT), DKIM and DMARC records and keep them unchanged. Only the A/CNAME records for the website move to Netlify.

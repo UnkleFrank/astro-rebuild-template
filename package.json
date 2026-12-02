@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "gate": "node scripts/quality-gate.mjs",
-    "check:redirects": "node scripts/check-redirects.mjs"
+    "check:redirects": "node scripts/check-redirects.mjs",
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",

@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Production deploys also run the launch check: a placeholder domain (SITE_URL not set),
+# a leftover TODO, an image over 200 KB or a /design/ page fails the deploy and the
+# last good one stays live. Deploy previews and branch deploys skip it.
+[context.production]
+  command = "npm run build && npm run check:launch"
+
 # Old-URL redirects live in public/_redirects (one line per moved page).
 
 [[headers]]
