@@ -20,6 +20,7 @@ Then fill in `src/content/settings/business.json`, `src/data/site.js` and `src/s
 | `npm run dev` | Local preview at http://localhost:4321 |
 | `npm run build` | Static build to `dist/` |
 | `npm run check:redirects` | Confirms every URL in `old-urls.txt` has a page or a redirect |
+| `npm run check:launch` | Fails on `example.com` (no `SITE_URL`), leftover `TODO`s, images over 200 KB, or `/design/` pages. Netlify runs it on production deploys |
 | `npm run gate` | Lighthouse (mobile) on every page; fails if any category is under 98 (`GATE_MIN` to change) |
 
 The gate needs Chrome installed. If it isn't found, set `CHROME_PATH`.
@@ -46,4 +47,4 @@ To make another page editable: move its text and image paths into `src/content/p
 
 ## Deploy
 
-Push to GitHub, connect the repo in Netlify (build settings come from `netlify.toml`), set `SITE_URL` to the live domain, and turn on form notifications under Forms → contact.
+Push to GitHub, connect the repo in Netlify (build settings come from `netlify.toml`), set `SITE_URL` to the live domain (production deploys fail without it), and turn on form notifications under Forms → contact.
