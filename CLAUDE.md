@@ -12,7 +12,8 @@ This is the base for rebuilding a client's old (usually WordPress) site as a sta
 - `src/content/settings/business.json` — business facts the client can edit in Pages CMS (name, phone, address, hours…). `src/data/site.js` reads it and holds the rest (URL, schema type, logo, services, CTA).
 - `src/data/site.js` — every business fact not in `business.json`. Only facts found on the old site or given by Frank or the client. Unknown = `null` plus a line in `REBUILD-NOTES.md`. Never invent reviews, years in business, licenses, awards, or stats.
 - `src/styles/tokens.css` — colors, fonts, radius. A design direction should mostly be a tokens change plus page layouts.
-- `src/pages/` — one page per old page, at the same URL. `trailingSlash: 'always'` matches WordPress.
+- `src/pages/` — one page per old page, at the same URL. `trailingSlash: 'always'` matches WordPress. Its text and images go in `src/content/pages/<page>.json` with matching `.pages.yml` fields (see Client editing), so the client can edit every page, not just home.
+- `src/components/Header.astro` — desktop nav plus a no-JS mobile menu (`<details>`) under 860px; both read `nav` from `site.js`. Restyle it per design, keep the `<details>` menu.
 - `public/_redirects` — one line for every old URL that moved or was dropped.
 - `public/` — logo, favicon, og image, optimized photos.
 
