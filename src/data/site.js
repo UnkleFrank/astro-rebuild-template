@@ -10,11 +10,18 @@ import business from '../content/settings/business.json';
 
 const env = typeof process !== 'undefined' ? process.env : {};
 
+// Pages CMS leaves out fields the client left empty, so every CMS field gets a default here.
+const defaults = {
+  phone: null, email: null, showAddress: false, since: null,
+  serviceArea: [], hours: [], social: [], formNeeds: [],
+};
+
 // Facts the client edits in Pages CMS live in src/content/settings/business.json.
 // Everything below that is set by Frank, not the client.
 export const site = {
+  ...defaults,
   ...business,
-  address: { ...business.address, country: 'US' },
+  address: { street: null, city: null, state: null, postal: null, ...business.address, country: 'US' },
   url: (env.SITE_URL || 'https://example.com').replace(/\/$/, ''),
 
   // schema.org LocalBusiness subtype: Plumber, HVACBusiness, Electrician, Dentist,
