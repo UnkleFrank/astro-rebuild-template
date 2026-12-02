@@ -1,0 +1,90 @@
+# Pages CMS (https://app.pagescms.org) — what the client can edit.
+# Rule: every key in these JSON files must have a field here, or the CMS may drop it on save.
+# Images upload to src/assets/uploads so Astro can resize and compress them.
+media:
+  input: src/assets/uploads
+  output: /src/assets/uploads
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/pages/home.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: Small line above the headline
+        type: string
+      - name: headline
+        label: Headline
+        type: string
+      - name: intro
+        label: Intro paragraph
+        type: text
+      - name: heroImage
+        label: Main photo
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+      - name: heroImageAlt
+        label: Main photo description (for screen readers and Google)
+        type: string
+      - name: servicesHeading
+        label: Services section heading
+        type: string
+
+  - name: business
+    label: Business info
+    type: file
+    path: src/content/settings/business.json
+    format: json
+    fields:
+      - name: name
+        label: Business name
+        type: string
+        required: true
+      - name: legalName
+        label: Legal name (shown in the footer copyright)
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Google description (150-160 characters)
+        type: text
+      - name: phone
+        label: Phone (e.g. 316-555-0100)
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: street, label: Street, type: string }
+          - { name: city, label: City, type: string }
+          - { name: state, label: State (2 letters), type: string }
+          - { name: postal, label: ZIP, type: string }
+      - name: showAddress
+        label: Show street address on the site
+        type: boolean
+      - name: serviceArea
+        label: Cities served
+        type: string
+        list: true
+      - name: hours
+        label: Hours (format Mo-Fr 08:00-17:00)
+        type: string
+        list: true
+      - name: since
+        label: Year founded
+        type: number
+      - name: social
+        label: Social and Google profile links
+        type: string
+        list: true
+      - name: formNeeds
+        label: Contact form checkboxes
+        type: string
+        list: true

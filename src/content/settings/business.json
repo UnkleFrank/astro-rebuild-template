@@ -1,0 +1,20 @@
+{
+  "name": "TODO Business Name",
+  "legalName": "TODO Business Name LLC",
+  "tagline": "TODO one-line description of what the business does",
+  "description": "TODO 150-160 character meta description for the home page.",
+  "phone": null,
+  "email": null,
+  "address": {
+    "street": null,
+    "city": null,
+    "state": null,
+    "postal": null
+  },
+  "showAddress": false,
+  "serviceArea": [],
+  "hours": [],
+  "since": null,
+  "social": [],
+  "formNeeds": ["Request a quote", "Schedule service", "General question"]
+}
